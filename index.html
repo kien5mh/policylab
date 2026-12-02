@@ -75,6 +75,9 @@ ul.src li{margin-bottom:6px;break-inside:avoid}
 const K='policylab.vn.v1';
 const L5=['1','2','3','4','5'];
 const M={
+ news:{t:'Tin tức hằng ngày',d:'Tin kinh tế, chính sách, thương mại - đầu tư từ báo chí và nguồn chính thức, trong nước và quốc tế. Mỗi tin có mức quan trọng và ý nghĩa cần theo dõi.',
+  f:[['date','Ngày đăng','date'],['title','Tiêu đề','text'],['source','Nguồn (tên báo / cơ quan)','text'],['region','Phạm vi','sel',['Việt Nam','Khu vực ĐNÁ','Thế giới']],['topic','Chủ đề','sel',['Chính sách','Kinh tế vĩ mô','Thương mại - đầu tư','Tài chính - ngân hàng','Ngành','Chính trị','Địa chính trị']],['imp','Mức quan trọng','sel',['Cao','Vừa','Thấp']],['link','Liên kết gốc','text'],['sum','Tóm tắt (bằng lời của bạn)','area'],['impl','Ý nghĩa và điều cần theo dõi tiếp','area']],
+  c:['date','title','source','region','topic','imp'],flt:['region','topic','imp'],sort:(a,b)=>(b.date||'').localeCompare(a.date||'')||['Cao','Vừa','Thấp'].indexOf(a.imp)-['Cao','Vừa','Thấp'].indexOf(b.imp)},
  policy:{t:'Theo dõi chính sách',d:'Quy trình hoạch định chính sách: động lực, giai đoạn và triển vọng thực thi.',
   f:[['title','Văn bản / sáng kiến','text'],['stage','Giai đoạn','sel',['Đề xuất','Lấy ý kiến','Trình Quốc hội/Chính phủ','Đã ban hành','Đang thực thi','Vướng mắc']],['agency','Cơ quan chủ trì','text'],['sector','Ngành','text'],['next','Mốc tiếp theo','date'],['link','Liên kết nguồn','text'],['drivers','Động lực chính sách (ai muốn gì, vì sao)','area'],['outlook','Triển vọng thực thi và hệ quả cho khách hàng','area']],
   c:['title','stage','agency','next']},
@@ -109,8 +112,9 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 let D;
 try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!D){D={};Object.keys(M).forEach(k=>D[k]=[]);D.macro=MACRO0.map(n=>({id:uid(),name:n,val:'',per:'',src:'',note:''}))}
+const fix=()=>Object.keys(M).forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});fix();
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
-let V='home',ed=null,q='',rt='Rủi ro';
+let V='home',ed=null,q='',rt='Rủi ro',FL={};
 const NAV=[['home','Tổng quan'],...Object.keys(M).map(k=>[k,M[k].t]),['src','Nguồn tham chiếu'],['bk','Sao lưu dữ liệu']];
 const sc=r=>(+r.lik||0)*(+r.imp||0);
 function drawNav(){
@@ -118,10 +122,11 @@ function drawNav(){
  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 }
 function $(s){return document.querySelector(s)}
-function go(v){V=v;ed=null;q='';drawNav();draw();scrollTo(0,0)}
+function go(v){V=v;ed=null;q='';FL={};drawNav();draw();scrollTo(0,0)}
 function cell(k,r){
  if(k==='score'){const s=sc(r);return `<span class="tag ${s>=15?'w':''}">${s}</span>`}
  const v=r[k];if(!v)return '';
+ if(k==='title'&&V==='news'&&/^https?:/.test(r.link||''))return `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(v)}</a>`;
  if(/^\d{4}-\d\d-\d\d$/.test(v))return fmt(v);
  if(/^https?:/.test(v))return `<a href="${esc(v)}" target="_blank" rel="noopener">mở</a>`;
  return esc(v);
@@ -136,7 +141,7 @@ function draw(){
 function mod(){
  const m=M[V],rows=D[V];
  $('#main').innerHTML=`<h1>${esc(m.t)}</h1><p class="lead">${esc(m.d)}</p>
- <div class="bar"><input id="q" type="search" placeholder="Tìm trong mục này" aria-label="Tìm kiếm"><button class="btn" id="add">Thêm mục</button></div>
+ <div class="bar"><input id="q" type="search" placeholder="Tìm trong mục này" aria-label="Tìm kiếm">${(m.flt||[]).map(k=>{const o=m.f.find(f=>f[0]===k);return `<select data-flt="${k}" aria-label="${esc(o[1])}"><option value="">${esc(o[1])}: tất cả</option>${o[3].map(x=>`<option>${esc(x)}</option>`).join('')}</select>`}).join('')}<button class="btn" id="add">Thêm mục</button></div>
  <form id="f" hidden>${m.f.map(([k,l,t,o])=>`<label class="${t==='area'?'w':''}">${esc(l)}${t==='area'?`<textarea name="${k}"></textarea>`:t==='sel'?`<select name="${k}">${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input name="${k}" type="${t}">`}</label>`).join('')}
  <div class="acts"><button class="btn" type="submit">Lưu</button><button class="btn g" type="button" id="cx">Đóng</button><button class="btn d" type="button" id="del" hidden>Xóa</button></div></form>
  <div class="tw"><table><thead><tr>${m.c.map(k=>`<th>${esc(k==='score'?'Điểm':(m.f.find(f=>f[0]===k)||[0,k])[1])}</th>`).join('')}</tr></thead><tbody id="tb"></tbody></table></div>`;
@@ -149,8 +154,9 @@ function mod(){
   if(ed){const i=D[V].findIndex(r=>r.id===ed);D[V][i]={...D[V][i],...o}}else D[V].push({id:uid(),...o});
   save();f.hidden=true;ed=null;rows_()};
  $('#q').oninput=e=>{q=e.target.value.toLowerCase();rows_()};
+ document.querySelectorAll('[data-flt]').forEach(x=>x.onchange=()=>{FL[x.dataset.flt]=x.value;rows_()});
  function rows_(){
-  let r=D[V].filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));
+  let r=D[V].filter(x=>(!q||JSON.stringify(x).toLowerCase().includes(q))&&Object.entries(FL).every(([k,v])=>!v||x[k]===v));
   r=m.sort?r.slice().sort(m.sort):V==='risk'?r.slice().sort((a,b)=>sc(b)-sc(a)):r.slice().reverse();
   $('#tb').innerHTML=r.length?r.map(x=>`<tr class="r" data-id="${x.id}">${m.c.map(k=>`<td>${cell(k,x)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${m.c.length}" class="empty">Chưa có mục nào. Chọn “Thêm mục” để bắt đầu.</td></tr>`;
   $('#tb').querySelectorAll('tr.r').forEach(t=>t.onclick=e=>{if(e.target.tagName==='A')return;open(D[V].find(x=>x.id===t.dataset.id))});
@@ -165,7 +171,8 @@ function home(){
  const ev=D.events.filter(e=>inN(e.date,14));
  const drafts=D.reports.filter(r=>r.stat!=='Đã gửi');
  const stale=D.contacts.filter(c=>!c.last||dd(c.last)<-90);
- const K=[['Rủi ro điểm cao (từ 15)',hiR,'risk',hiR>0],['Chính sách cần theo sát',pol,'policy'],['Nhận định đến hạn xem lại',due.length,'judg',due.length>0],['Sự kiện 14 ngày tới',ev.length,'events'],['Báo cáo chưa gửi',drafts.length,'reports'],['Liên hệ quá 90 ngày',stale.length,'contacts']];
+ const newsHi=D.news.filter(n=>n.imp==='Cao'&&n.date&&dd(n.date)>=-3).sort((a,b)=>b.date.localeCompare(a.date));
+ const K=[['Tin mức Cao (3 ngày)',newsHi.length,'news'],['Rủi ro điểm cao (từ 15)',hiR,'risk',hiR>0],['Chính sách cần theo sát',pol,'policy'],['Nhận định đến hạn xem lại',due.length,'judg',due.length>0],['Sự kiện 14 ngày tới',ev.length,'events'],['Báo cáo chưa gửi',drafts.length,'reports'],['Liên hệ quá 90 ngày',stale.length,'contacts']];
  const todo=[];
  due.forEach(j=>todo.push(`<span class="tag w">Xem lại</span>${esc(j.claim)}`));
  ev.sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>todo.push(`<span class="tag">${fmt(e.date)}</span>${esc(e.title)}`));
@@ -178,6 +185,7 @@ function home(){
   hm+=`<div class="${c.length?'c':''}" style="background:${c.length?col:'var(--acc2)'}" title="${esc(c.map(x=>x.title).join('; '))}">${c.length||''}</div>`}}
  $('#main').innerHTML=`<h1>Vietnam desk</h1><p class="lead">Chính trị, kinh tế, thương mại và đầu tư, ngành trọng điểm. Số liệu lưu trong trình duyệt của bạn; dùng mục Sao lưu để giữ bản dự phòng.</p>
  <div class="kpis">${K.map(([l,n,v,h])=>`<button class="kpi ${h?'hot':''}" data-v="${v}"><b>${n}</b><span>${l}</span></button>`).join('')}</div>
+ <h2>Tin đáng chú ý</h2><div class="card">${newsHi.length?`<ul class="todo">${newsHi.slice(0,6).map(n=>`<li><span class="tag">${esc(n.region)}</span>${/^https?:/.test(n.link||'')?`<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>`:esc(n.title)} <span class="empty">· ${esc(n.source)} · ${fmt(n.date)}</span></li>`).join('')}</ul>`:'<p class="empty">Chưa có tin mức Cao trong 3 ngày qua. Thêm tin ở mục Tin tức hằng ngày hoặc nhập gộp file tin mới.</p>'}</div>
  <div class="cols"><div><h2>Việc cần xem</h2><div class="card">${todo.length?`<ul class="todo">${todo.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">Chưa có việc đến hạn. Thêm sự kiện, nhận định hoặc mốc chính sách để chúng hiện ở đây.</p>'}</div></div>
  <div><h2>Ma trận ${rt==='Rủi ro'?'rủi ro':'cơ hội'}</h2><div class="seg"><button aria-pressed="${rt==='Rủi ro'}" data-t="Rủi ro">Rủi ro</button><button aria-pressed="${rt==='Cơ hội'}" data-t="Cơ hội">Cơ hội</button></div>
  <div class="hm">${hm}</div><div class="empty" style="margin-top:6px">Hàng: tác động. Cột: xác suất.</div></div></div>
@@ -191,9 +199,10 @@ function src(){
 }
 function bk(){
  $('#main').innerHTML=`<h1>Sao lưu dữ liệu</h1><p class="lead">Dữ liệu chỉ nằm trong trình duyệt này. Xuất file JSON định kỳ, hoặc nhập lại để chuyển sang máy khác.</p>
- <div class="bar"><button class="btn" id="ex">Xuất JSON</button><label class="btn g" style="flex-direction:row;cursor:pointer">Nhập JSON<input id="im" type="file" accept="application/json" hidden></label></div><p id="msg" class="empty" role="status"></p>`;
+ <div class="bar"><button class="btn" id="ex">Xuất JSON</button><label class="btn g" style="flex-direction:row;cursor:pointer">Nhập JSON (thay toàn bộ)<input id="im" type="file" accept="application/json" hidden></label><label class="btn g" style="flex-direction:row;cursor:pointer">Nhập gộp JSON (thêm mới)<input id="im2" type="file" accept="application/json" hidden></label></div><p id="msg" class="empty" role="status"></p>`;
  $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='policylab-'+today()+'.json';a.click()};
- $('#im').onchange=e=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.policy)throw 0;D=o;save();$('#msg').textContent='Đã nhập dữ liệu.'}catch(x){$('#msg').textContent='File không hợp lệ.'}};r.readAsText(e.target.files[0])};
+ $('#im').onchange=e=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.policy)throw 0;D=o;fix();save();$('#msg').textContent='Đã nhập dữ liệu.'}catch(x){$('#msg').textContent='File không hợp lệ.'}};r.readAsText(e.target.files[0])};
+ $('#im2').onchange=e=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);let n=0;Object.keys(M).forEach(k=>{if(!Array.isArray(o[k]))return;const nm=M[k].f.find(f=>f[2]==='text')[0],dk=(k==='events'||k==='news');const sg=x=>String(x[nm]||'').toLowerCase().trim()+(dk?'|'+(x.date||''):'');const have=new Set(D[k].map(sg));o[k].forEach(x=>{if(x&&!have.has(sg(x))){D[k].push({...x,id:uid()});have.add(sg(x));n++}})});save();$('#msg').textContent='Đã gộp '+n+' bản ghi mới, dữ liệu cũ giữ nguyên.'}catch(x){$('#msg').textContent='File không hợp lệ.'}};r.readAsText(e.target.files[0])};
 }
 drawNav();draw();
 </script>
