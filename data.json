@@ -1,0 +1,95 @@
+{
+  "updated": "2026-12-04",
+  "indicators": {
+    "tfp": {
+      "series": [{"period": "2016-2020", "value": 46.04}, {"period": "2021-2025", "value": 47}],
+      "unit": "%",
+      "source": "Cục Thống kê (NSO), đánh giá kết quả Kế hoạch 2021-2025",
+      "url": "https://www.nso.gov.vn/?p=60079",
+      "status": "official",
+      "note": "Bình quân giai đoạn, không phải số từng năm. Nguồn khác ước 46,8% cho 2021-2025."
+    },
+    "nsld": {
+      "series": [{"period": "2024", "value": 221.9}, {"period": "2025", "value": 245.0}],
+      "unit": "triệu đồng/lao động",
+      "source": "Cục Thống kê (NSO), báo cáo KT-XH năm 2024 và 2025",
+      "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+      "status": "official",
+      "note": "Giá hiện hành, số ước tính. Theo giá so sánh: tăng 5,88% (2024), 6,83% (2025)."
+    },
+    "icor": {
+      "series": [{"period": "2021", "value": 15.57}, {"period": "2022", "value": 4.82}, {"period": "2023", "value": 8.0}, {"period": "2024", "value": 5.79}, {"period": "2025", "value": 5.15}],
+      "unit": "lần",
+      "source": "Cục Thống kê, do nguyên Tổng cục trưởng Tổng cục Thống kê dẫn lại (Báo Đấu thầu)",
+      "url": "https://baodauthau.vn/khong-the-huy-dong-phan-bo-nguon-luc-va-thuc-hien-dau-tu-theo-cach-cu-post213556.html",
+      "status": "estimate",
+      "note": "Dẫn lại từ bài phỏng vấn, chưa đối chiếu bảng gốc. Bình quân 2021-2025: 6,43; 2016-2020: 6,77."
+    },
+    "credit_gdp": {
+      "series": [{"period": "2025", "value": 146}],
+      "unit": "%",
+      "source": "NHNN, Vụ Chính sách tiền tệ (theo VCCI)",
+      "url": "https://www.vcci.com.vn/tin-tuc/tin-dung-tang-cao-kho-duy-tri-mat-bang-lai-suat",
+      "status": "official",
+      "note": "Dư nợ tín dụng toàn nền kinh tế trên GDP, mức ước cuối 2025. Một số chuyên gia dẫn 145-147%."
+    },
+    "ldr": {
+      "series": [{"period": "6T/2025", "value": 109}, {"period": "Q3/2025", "value": 110}],
+      "unit": "%",
+      "source": "Tổng hợp từ số liệu NHNN và báo cáo tài chính ngân hàng (DNSE, VNF)",
+      "url": "https://www.dnse.com.vn/senses/tin-tuc/he-thong-ngan-hang-hut-16-trieu-ty-dong-ldr-cham-dinh-lich-su-35164474",
+      "status": "estimate",
+      "note": "Số xấp xỉ do công ty chứng khoán tính, là dư nợ trên tiền gửi khách hàng, khác LDR theo quy định của NHNN (trần theo Thông tư 22/2019 và các sửa đổi)."
+    },
+    "npl": {
+      "series": [{"period": "2025", "value": 3.44}, {"period": "T6/2026", "value": 3.31}],
+      "unit": "%",
+      "source": "NHNN, nợ xấu nội bảng toàn hệ thống TCTD (theo VietTimes)",
+      "url": "https://viettimes.vn/ngan-hang-nao-om-nhieu-no-xau-nhat-post204623.html",
+      "status": "official",
+      "note": "Gồm 5 ngân hàng kiểm soát đặc biệt. Không gồm 5 ngân hàng này: 1,69% (cuối 2025) và 1,51% (T6/2026)."
+    },
+    "tech": {
+      "series": [{"period": "2020", "value": 41.74}, {"period": "2021", "value": 41.54}, {"period": "2022", "value": 42.69}, {"period": "2023", "value": 44.26}],
+      "unit": "% xuất khẩu chế biến, chế tạo",
+      "source": "UN Comtrade/WITS (World Bank WDI), qua TheGlobalEconomy, Indexmundi, WITS",
+      "url": "https://www.theglobaleconomy.com/Vietnam/High_tech_exports_percent_of_manufactured_exports/",
+      "status": "proxy",
+      "note": "Chỉ báo thay thế cho năng lực công nghệ: tỷ trọng hàng công nghệ cao. Gồm cả hàng FDI lắp ráp. Chưa có số 2024-2025."
+    },
+    "pinv": {
+      "series": [{"period": "2024", "value": 17.93}, {"period": "2025", "value": 17.41}],
+      "unit": "% GDP",
+      "source": "Cục Thống kê, vốn đầu tư khu vực ngoài Nhà nước chia GDP giá hiện hành (tự tính)",
+      "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+      "status": "estimate",
+      "note": "2025: 2.237,1 / 12.847,6 nghìn tỷ đồng. 2024: 2.064,2 / 11.511,9. Khu vực ngoài Nhà nước gồm cả hộ gia đình, số sơ bộ."
+    },
+    "income": {
+      "series": [{"period": "2025", "value": 7.35}],
+      "unit": "%",
+      "definition": "Tăng trưởng thu nhập bình quân đầu người đã trừ lạm phát CPI.",
+      "source": "Cục Thống kê, Khảo sát mức sống dân cư 2025 và CPI bình quân (tự tính)",
+      "url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf",
+      "status": "estimate",
+      "note": "(1+10,9%) / (1+3,31%) - 1. Thu nhập danh nghĩa 6,0 triệu đồng/người/tháng."
+    },
+    "jobs": {
+      "series": [{"period": "2025", "value": 36.9}],
+      "unit": "% lao động có việc làm",
+      "definition": "Tỷ trọng lao động có việc làm chính thức (100% trừ tỷ lệ phi chính thức).",
+      "source": "Cục Thống kê, điều tra lao động việc làm 2025",
+      "url": "https://www.nso.gov.vn/?p=59969",
+      "status": "proxy",
+      "note": "Tỷ lệ phi chính thức 63,1%, tính cả lao động hộ nông nghiệp. Chưa có chuỗi cùng định nghĩa cho 2024."
+    },
+    "gini": {
+      "series": [{"period": "2024", "value": 0.372}, {"period": "2025", "value": 0.323}],
+      "unit": "hệ số Gini (thu nhập)",
+      "source": "Cục Thống kê, Khảo sát mức sống dân cư 2025",
+      "url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf",
+      "status": "official",
+      "note": "Mức giảm 0,049 trong một năm khá lớn. Nên đối chiếu thêm chuỗi dài hơn trước khi kết luận xu hướng."
+    }
+  }
+}

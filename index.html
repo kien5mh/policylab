@@ -1,210 +1,111 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>policyLab · Vietnam desk</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Theo dõi chất lượng tăng trưởng Việt Nam</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap">
 <style>
-:root{--bg:#f4f6f4;--panel:#fff;--ink:#17262b;--mute:#5d6e72;--line:#d9e0dd;--acc:#0e6b5c;--acc2:#e4f1ee;--warn:#b3402f;--amb:#c58a17;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10191b;--panel:#16232599;--panel:#172326;--ink:#e6eeec;--mute:#93a7a8;--line:#27393c;--acc:#4fc3ad;--acc2:#183633;--warn:#e8806f;--amb:#e3b04b;color-scheme:dark}}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font:15px/1.55 "Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:220px 1fr;min-height:100vh}
-nav{border-right:1px solid var(--line);padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{font-weight:700;font-size:20px;letter-spacing:-.02em;padding:0 10px 4px}
-.brand b{color:var(--acc)}
-.sub{color:var(--mute);font-size:12.5px;padding:0 10px 18px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:8px 10px;border-radius:6px;cursor:pointer}
-nav button:hover{background:var(--acc2)}
-nav button[aria-current=page]{background:var(--acc);color:#fff;font-weight:500}
-main{padding:28px clamp(16px,4vw,44px);max-width:1180px;width:100%}
-h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
-h2{font-size:16px;margin:28px 0 10px}
-.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.kpi:hover{border-color:var(--acc)}
-.kpi b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em}
-.kpi span{color:var(--mute);font-size:13px}
-.kpi.hot b{color:var(--warn)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.todo{list-style:none;margin:0;padding:0}
-.todo li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-.todo li:last-child{border:0}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);margin-right:6px}
-.tag.w{background:#b3402f22;color:var(--warn)}
-.empty{color:var(--mute);font-size:14px}
-.hm{display:grid;grid-template-columns:auto repeat(5,1fr);gap:3px;font-size:12px;color:var(--mute)}
-.hm div{min-height:38px;display:flex;align-items:center;justify-content:center;border-radius:4px}
-.hm .c{color:#fff;font-weight:700;font-size:14px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
-.seg button{border:0;background:none;color:var(--ink);font:inherit;padding:5px 12px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:14px}
-.tw{overflow-x:auto}
-th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:500;color:var(--mute);font-size:13px;white-space:nowrap}
-tr.r{cursor:pointer}
-tr.r:hover td{background:var(--acc2)}
-td a{color:var(--acc)}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
-label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
-label.w{grid-column:1/-1}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
-textarea{min-height:70px;resize:vertical}
-.btn{font:inherit;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer}
-.btn.g{background:none;color:var(--acc)}
-.btn.d{background:none;border-color:var(--warn);color:var(--warn)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.bar input{flex:1;min-width:180px}
-.acts{grid-column:1/-1;display:flex;gap:8px}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-ul.src{columns:2;gap:24px;padding-left:18px}
-ul.src li{margin-bottom:6px;break-inside:avoid}
-@media(max-width:800px){body{grid-template-columns:1fr}nav{position:static;height:auto;border:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px;padding:10px}.brand,.sub{display:none}nav button{width:auto;padding:6px 10px}.cols{grid-template-columns:1fr}ul.src{columns:1}}
+:root{--bg:#F2F4F3;--sf:#fff;--ink:#16262B;--mu:#566568;--ln:#D8DFDD;--ac:#0E6B5B;--good:#0E6B5B;--bad:#B4491B;--flat:#566568;
+--sans:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;--serif:"Source Serif 4",Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1719;--sf:#162225;--ink:#E5EEEC;--mu:#93A6A9;--ln:#26373B;--ac:#4FC3AA;--good:#4FC3AA;--bad:#F0956A;--flat:#93A6A9}}
+*{box-sizing:border-box}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px;display:grid;grid-template-columns:200px 1fr;gap:32px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--ln);padding-bottom:18px}
+h1{font:600 clamp(24px,4vw,34px)/1.2 var(--serif);margin:0 0 6px}
+.sub{color:var(--mu);margin:0;max-width:60ch}
+.cov{font-size:13px;color:var(--mu);text-align:right}.cov b{display:block;font:600 28px/1 var(--serif);color:var(--ink)}
+.bar{display:flex;gap:10px;margin-top:10px;justify-content:flex-end}
+button{font:500 14px var(--sans);padding:8px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--sf)}nav span{color:var(--mu);font-size:13px}
+section{margin-bottom:36px}h2{font:600 22px var(--serif);margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{font:600 15px/1.35 var(--sans);margin:0}.def{font-size:12.5px;color:var(--mu);margin:0}
+.val{font:600 32px/1.1 var(--serif)}.val small{font:400 13px var(--sans);color:var(--mu);margin-left:6px}
+.delta{font-size:13px;font-weight:500}.good{color:var(--good)}.bad{color:var(--bad)}.flat{color:var(--flat)}
+svg{width:100%;height:64px;margin-top:4px}polyline{fill:none;stroke:var(--ac);stroke-width:2;stroke-linejoin:round}circle{fill:var(--ac)}
+.ft{font-size:12px;color:var(--mu);border-top:1px solid var(--ln);padding-top:8px;margin-top:auto}.ft a{color:var(--ac)}
+.tag{display:inline-block;border:1px solid var(--ln);border-radius:99px;padding:0 8px;margin-right:6px;font-size:11.5px}
+.empty{border-style:dashed;background:transparent}.none{margin:8px 0 0;color:var(--mu);font-weight:500}
+dialog{max-width:560px;width:92%;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}textarea{width:100%;min-height:200px;font:12.5px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:10px}
+.err{color:var(--bad);font-size:13px;min-height:20px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto}nav a{white-space:nowrap;gap:8px}.cov,.bar{text-align:left;justify-content:flex-start}}
 </style>
 </head>
 <body>
-<nav id="nav" aria-label="Điều hướng"></nav>
+<div class="wrap">
+<header>
+<div><h1>Theo dõi chất lượng tăng trưởng Việt Nam</h1><p class="sub">14 chỉ số về năng suất, hiệu quả đầu tư, tài chính, công nghiệp, doanh nghiệp và xã hội. Mỗi số liệu ghi rõ nguồn và mức độ tin cậy.</p></div>
+<div class="cov"><b id="cn">0/14</b><span id="cu"></span><div class="bar"><button class="p" id="open">Nạp dữ liệu</button><button id="tpl">Tải file mẫu</button></div></div>
+</header>
+<nav id="nav" aria-label="Nhóm chỉ số"></nav>
 <main id="main"></main>
+</div>
+<dialog id="dlg"><h2 style="border:0">Nạp dữ liệu JSON</h2>
+<p class="def">Dán nội dung file data.json do skill thu thập tạo ra, hoặc chọn file. Dữ liệu được lưu trong trình duyệt của bạn.</p>
+<input type="file" id="file" accept=".json,application/json" style="margin:8px 0">
+<textarea id="ta" aria-label="Nội dung JSON"></textarea><div class="err" id="err" role="alert"></div>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button id="clr">Xóa dữ liệu đã nạp</button><button id="cls">Đóng</button><button class="p" id="apply">Áp dụng</button></div></dialog>
+<script id="seed" type="application/json">{"updated": "2026-12-04", "indicators": {"tfp": {"series": [{"period": "2016-2020", "value": 46.04}, {"period": "2021-2025", "value": 47}], "unit": "%", "source": "Cục Thống kê (NSO), đánh giá kết quả Kế hoạch 2021-2025", "url": "https://www.nso.gov.vn/?p=60079", "status": "official", "note": "Bình quân giai đoạn, không phải số từng năm. Nguồn khác ước 46,8% cho 2021-2025."}, "nsld": {"series": [{"period": "2024", "value": 221.9}, {"period": "2025", "value": 245.0}], "unit": "triệu đồng/lao động", "source": "Cục Thống kê (NSO), báo cáo KT-XH năm 2024 và 2025", "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/", "status": "official", "note": "Giá hiện hành, số ước tính. Theo giá so sánh: tăng 5,88% (2024), 6,83% (2025)."}, "icor": {"series": [{"period": "2021", "value": 15.57}, {"period": "2022", "value": 4.82}, {"period": "2023", "value": 8.0}, {"period": "2024", "value": 5.79}, {"period": "2025", "value": 5.15}], "unit": "lần", "source": "Cục Thống kê, do nguyên Tổng cục trưởng Tổng cục Thống kê dẫn lại (Báo Đấu thầu)", "url": "https://baodauthau.vn/khong-the-huy-dong-phan-bo-nguon-luc-va-thuc-hien-dau-tu-theo-cach-cu-post213556.html", "status": "estimate", "note": "Dẫn lại từ bài phỏng vấn, chưa đối chiếu bảng gốc. Bình quân 2021-2025: 6,43; 2016-2020: 6,77."}, "credit_gdp": {"series": [{"period": "2025", "value": 146}], "unit": "%", "source": "NHNN, Vụ Chính sách tiền tệ (theo VCCI)", "url": "https://www.vcci.com.vn/tin-tuc/tin-dung-tang-cao-kho-duy-tri-mat-bang-lai-suat", "status": "official", "note": "Dư nợ tín dụng toàn nền kinh tế trên GDP, mức ước cuối 2025. Một số chuyên gia dẫn 145-147%."}, "ldr": {"series": [{"period": "6T/2025", "value": 109}, {"period": "Q3/2025", "value": 110}], "unit": "%", "source": "Tổng hợp từ số liệu NHNN và báo cáo tài chính ngân hàng (DNSE, VNF)", "url": "https://www.dnse.com.vn/senses/tin-tuc/he-thong-ngan-hang-hut-16-trieu-ty-dong-ldr-cham-dinh-lich-su-35164474", "status": "estimate", "note": "Số xấp xỉ do công ty chứng khoán tính, là dư nợ trên tiền gửi khách hàng, khác LDR theo quy định của NHNN (trần theo Thông tư 22/2019 và các sửa đổi)."}, "npl": {"series": [{"period": "2025", "value": 3.44}, {"period": "T6/2026", "value": 3.31}], "unit": "%", "source": "NHNN, nợ xấu nội bảng toàn hệ thống TCTD (theo VietTimes)", "url": "https://viettimes.vn/ngan-hang-nao-om-nhieu-no-xau-nhat-post204623.html", "status": "official", "note": "Gồm 5 ngân hàng kiểm soát đặc biệt. Không gồm 5 ngân hàng này: 1,69% (cuối 2025) và 1,51% (T6/2026)."}, "tech": {"series": [{"period": "2020", "value": 41.74}, {"period": "2021", "value": 41.54}, {"period": "2022", "value": 42.69}, {"period": "2023", "value": 44.26}], "unit": "% xuất khẩu chế biến, chế tạo", "source": "UN Comtrade/WITS (World Bank WDI), qua TheGlobalEconomy, Indexmundi, WITS", "url": "https://www.theglobaleconomy.com/Vietnam/High_tech_exports_percent_of_manufactured_exports/", "status": "proxy", "note": "Chỉ báo thay thế cho năng lực công nghệ: tỷ trọng hàng công nghệ cao. Gồm cả hàng FDI lắp ráp. Chưa có số 2024-2025."}, "pinv": {"series": [{"period": "2024", "value": 17.93}, {"period": "2025", "value": 17.41}], "unit": "% GDP", "source": "Cục Thống kê, vốn đầu tư khu vực ngoài Nhà nước chia GDP giá hiện hành (tự tính)", "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/", "status": "estimate", "note": "2025: 2.237,1 / 12.847,6 nghìn tỷ đồng. 2024: 2.064,2 / 11.511,9. Khu vực ngoài Nhà nước gồm cả hộ gia đình, số sơ bộ."}, "income": {"series": [{"period": "2025", "value": 7.35}], "unit": "%", "definition": "Tăng trưởng thu nhập bình quân đầu người đã trừ lạm phát CPI.", "source": "Cục Thống kê, Khảo sát mức sống dân cư 2025 và CPI bình quân (tự tính)", "url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf", "status": "estimate", "note": "(1+10,9%) / (1+3,31%) - 1. Thu nhập danh nghĩa 6,0 triệu đồng/người/tháng."}, "jobs": {"series": [{"period": "2025", "value": 36.9}], "unit": "% lao động có việc làm", "definition": "Tỷ trọng lao động có việc làm chính thức (100% trừ tỷ lệ phi chính thức).", "source": "Cục Thống kê, điều tra lao động việc làm 2025", "url": "https://www.nso.gov.vn/?p=59969", "status": "proxy", "note": "Tỷ lệ phi chính thức 63,1%, tính cả lao động hộ nông nghiệp. Chưa có chuỗi cùng định nghĩa cho 2024."}, "gini": {"series": [{"period": "2024", "value": 0.372}, {"period": "2025", "value": 0.323}], "unit": "hệ số Gini (thu nhập)", "source": "Cục Thống kê, Khảo sát mức sống dân cư 2025", "url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/Thong-cao-bao-chi-ksms2025.pdf", "status": "official", "note": "Mức giảm 0,049 trong một năm khá lớn. Nên đối chiếu thêm chuỗi dài hơn trước khi kết luận xu hướng."}}}</script>
 <script>
-const K='policylab.vn.v1';
-const L5=['1','2','3','4','5'];
-const M={
- news:{t:'Tin tức hằng ngày',d:'Tin kinh tế, chính sách, thương mại - đầu tư từ báo chí và nguồn chính thức, trong nước và quốc tế. Mỗi tin có mức quan trọng và ý nghĩa cần theo dõi.',
-  f:[['date','Ngày đăng','date'],['title','Tiêu đề','text'],['source','Nguồn (tên báo / cơ quan)','text'],['region','Phạm vi','sel',['Việt Nam','Khu vực ĐNÁ','Thế giới']],['topic','Chủ đề','sel',['Chính sách','Kinh tế vĩ mô','Thương mại - đầu tư','Tài chính - ngân hàng','Ngành','Chính trị','Địa chính trị']],['imp','Mức quan trọng','sel',['Cao','Vừa','Thấp']],['link','Liên kết gốc','text'],['sum','Tóm tắt (bằng lời của bạn)','area'],['impl','Ý nghĩa và điều cần theo dõi tiếp','area']],
-  c:['date','title','source','region','topic','imp'],flt:['region','topic','imp'],sort:(a,b)=>(b.date||'').localeCompare(a.date||'')||['Cao','Vừa','Thấp'].indexOf(a.imp)-['Cao','Vừa','Thấp'].indexOf(b.imp)},
- policy:{t:'Theo dõi chính sách',d:'Quy trình hoạch định chính sách: động lực, giai đoạn và triển vọng thực thi.',
-  f:[['title','Văn bản / sáng kiến','text'],['stage','Giai đoạn','sel',['Đề xuất','Lấy ý kiến','Trình Quốc hội/Chính phủ','Đã ban hành','Đang thực thi','Vướng mắc']],['agency','Cơ quan chủ trì','text'],['sector','Ngành','text'],['next','Mốc tiếp theo','date'],['link','Liên kết nguồn','text'],['drivers','Động lực chính sách (ai muốn gì, vì sao)','area'],['outlook','Triển vọng thực thi và hệ quả cho khách hàng','area']],
-  c:['title','stage','agency','next']},
- risk:{t:'Rủi ro và cơ hội',d:'Sổ đăng ký rủi ro/cơ hội theo xác suất và tác động, gắn với chỉ báo cảnh báo sớm.',
-  f:[['title','Mục','text'],['type','Loại','sel',['Rủi ro','Cơ hội']],['sector','Ngành / chủ đề','text'],['lik','Xác suất (1-5)','sel',L5],['imp','Tác động (1-5)','sel',L5],['hor','Khung thời gian','sel',['Dưới 3 tháng','3-12 tháng','1-3 năm','Trên 3 năm']],['ind','Chỉ báo cảnh báo sớm','area'],['impl','Hàm ý cho quyết định kinh doanh / đầu tư','area']],
-  c:['title','type','score','hor']},
- judg:{t:'Nhật ký nhận định',d:'Ghi nhận định và mức tự tin để đối chiếu kết quả sau này, giữ chuẩn khách quan và chính xác.',
-  f:[['claim','Nhận định','text'],['conf','Mức tự tin','sel',['Thấp (dưới 40%)','Vừa (40-70%)','Cao (trên 70%)']],['made','Ngày đưa ra','date'],['rev','Ngày xem xét lại','date'],['out','Kết quả','sel',['Chưa rõ','Đúng','Đúng một phần','Sai']],['basis','Cơ sở lập luận và giả định','area'],['ind','Điều gì sẽ khiến tôi đổi ý','area']],
-  c:['claim','conf','rev','out']},
- events:{t:'Lịch sự kiện',d:'Họp Quốc hội, Trung ương, số liệu NSO, quyết định SBV, đàm phán thương mại, bầu cử.',
-  f:[['date','Ngày','date'],['title','Sự kiện','text'],['type','Loại','sel',['Chính trị','Kinh tế vĩ mô','Thương mại - đầu tư','Ngành','Khu vực','Công bố số liệu','Họp khách hàng']],['imp','Mức quan trọng','sel',['Cao','Vừa','Thấp']],['note','Ghi chú','area']],
-  c:['date','title','type','imp'],sort:(a,b)=>(a.date||'9').localeCompare(b.date||'9')},
- reports:{t:'Báo cáo và dự án',d:'Tiến độ báo cáo ngắn, báo cáo khu vực và dự án theo yêu cầu khách hàng.',
-  f:[['title','Tiêu đề','text'],['kind','Loại','sel',['Flash / cập nhật nhanh','Báo cáo ngắn','Phân tích chuyên sâu','Dự án theo yêu cầu','Đóng góp khu vực ĐNÁ']],['stat','Trạng thái','sel',['Ý tưởng','Đang viết','Chờ duyệt','Đã gửi']],['due','Hạn','date'],['team','Đồng nghiệp / nhóm phối hợp','text'],['note','Thông điệp chính (một câu) và ghi chú','area']],
-  c:['title','kind','stat','due']},
- clients:{t:'Chuẩn bị làm việc với khách hàng',d:'Câu hỏi khách hay hỏi và luận điểm trả lời, sẵn sàng cho buổi briefing.',
-  f:[['client','Khách hàng / nhóm khách','text'],['q','Câu hỏi','text'],['a','Luận điểm trả lời (kết luận trước, lý do sau)','area'],['upd','Cập nhật lần cuối','date']],
-  c:['client','q','upd']},
- contacts:{t:'Mạng lưới liên hệ',d:'Nguồn tin khu vực công và tư để kiểm chứng phân tích.',
-  f:[['name','Họ tên','text'],['org','Tổ chức','text'],['sector','Lĩnh vực','text'],['last','Liên hệ gần nhất','date'],['chan','Kênh','text'],['note','Ghi chú (quy tắc trích dẫn, mức tin cậy)','area']],
-  c:['name','org','sector','last']},
- macro:{t:'Chỉ số vĩ mô',d:'Nhập tay từ nguồn chính thức, ghi rõ kỳ và nguồn.',
-  f:[['name','Chỉ số','text'],['val','Giá trị','text'],['per','Kỳ','text'],['src','Nguồn','text'],['note','Nhận định ngắn','area']],c:['name','val','per','src']}
-};
-const SRC=[['Tổng cục Thống kê (NSO)','https://www.nso.gov.vn'],['Ngân hàng Nhà nước (SBV)','https://www.sbv.gov.vn'],['Bộ Tài chính','https://www.mof.gov.vn'],['Bộ Kế hoạch và Đầu tư / Cục Đầu tư nước ngoài','https://www.mpi.gov.vn'],['Quốc hội','https://quochoi.vn'],['Cổng thông tin Chính phủ','https://chinhphu.vn'],['Cơ sở dữ liệu văn bản pháp luật','https://vbpl.vn'],['Hải quan Việt Nam','https://www.customs.gov.vn'],['Bộ Công Thương','https://moit.gov.vn'],['Bộ Ngoại giao','https://www.mofa.gov.vn'],['IMF Vietnam','https://www.imf.org/en/Countries/VNM'],['World Bank Vietnam','https://www.worldbank.org/en/country/vietnam'],['ADB Vietnam','https://www.adb.org/countries/viet-nam/main'],['ASEAN Secretariat','https://asean.org']];
-const MACRO0=['Tăng trưởng GDP','CPI so với cùng kỳ','Tỷ giá USD/VND','Lãi suất điều hành SBV','FDI giải ngân','FDI đăng ký mới','Xuất khẩu','Thặng dư thương mại','PMI sản xuất','Nợ công / GDP'];
-const today=()=>new Date().toISOString().slice(0,10);
-const dd=d=>Math.round((new Date(d)-new Date(today()))/864e5);
-const fmt=d=>d?d.split('-').reverse().join('/'):'';
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,9);
-let D;
-try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!D){D={};Object.keys(M).forEach(k=>D[k]=[]);D.macro=MACRO0.map(n=>({id:uid(),name:n,val:'',per:'',src:'',note:''}))}
-const fix=()=>Object.keys(M).forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});fix();
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
-let V='home',ed=null,q='',rt='Rủi ro',FL={};
-const NAV=[['home','Tổng quan'],...Object.keys(M).map(k=>[k,M[k].t]),['src','Nguồn tham chiếu'],['bk','Sao lưu dữ liệu']];
-const sc=r=>(+r.lik||0)*(+r.imp||0);
-function drawNav(){
- $('#nav').innerHTML='<div class="brand">policy<b>Lab</b></div><div class="sub">Vietnam desk</div>'+NAV.map(([k,t])=>`<button data-v="${k}" ${k===V?'aria-current="page"':''}>${esc(t)}</button>`).join('');
- $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v));
-}
-function $(s){return document.querySelector(s)}
-function go(v){V=v;ed=null;q='';FL={};drawNav();draw();scrollTo(0,0)}
-function cell(k,r){
- if(k==='score'){const s=sc(r);return `<span class="tag ${s>=15?'w':''}">${s}</span>`}
- const v=r[k];if(!v)return '';
- if(k==='title'&&V==='news'&&/^https?:/.test(r.link||''))return `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(v)}</a>`;
- if(/^\d{4}-\d\d-\d\d$/.test(v))return fmt(v);
- if(/^https?:/.test(v))return `<a href="${esc(v)}" target="_blank" rel="noopener">mở</a>`;
- return esc(v);
-}
-const HEAD={score:'Điểm'};
-function draw(){
- if(V==='home')return home();
- if(V==='src')return src();
- if(V==='bk')return bk();
- mod();
-}
-function mod(){
- const m=M[V],rows=D[V];
- $('#main').innerHTML=`<h1>${esc(m.t)}</h1><p class="lead">${esc(m.d)}</p>
- <div class="bar"><input id="q" type="search" placeholder="Tìm trong mục này" aria-label="Tìm kiếm">${(m.flt||[]).map(k=>{const o=m.f.find(f=>f[0]===k);return `<select data-flt="${k}" aria-label="${esc(o[1])}"><option value="">${esc(o[1])}: tất cả</option>${o[3].map(x=>`<option>${esc(x)}</option>`).join('')}</select>`}).join('')}<button class="btn" id="add">Thêm mục</button></div>
- <form id="f" hidden>${m.f.map(([k,l,t,o])=>`<label class="${t==='area'?'w':''}">${esc(l)}${t==='area'?`<textarea name="${k}"></textarea>`:t==='sel'?`<select name="${k}">${o.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`:`<input name="${k}" type="${t}">`}</label>`).join('')}
- <div class="acts"><button class="btn" type="submit">Lưu</button><button class="btn g" type="button" id="cx">Đóng</button><button class="btn d" type="button" id="del" hidden>Xóa</button></div></form>
- <div class="tw"><table><thead><tr>${m.c.map(k=>`<th>${esc(k==='score'?'Điểm':(m.f.find(f=>f[0]===k)||[0,k])[1])}</th>`).join('')}</tr></thead><tbody id="tb"></tbody></table></div>`;
- const f=$('#f');
- const open=r=>{ed=r?r.id:null;f.hidden=false;m.f.forEach(([k])=>{f.elements[k].value=r?(r[k]||''):(f.elements[k].tagName==='SELECT'?f.elements[k].options[0].value:'')});$('#del').hidden=!r;f.elements[0].focus()};
- $('#add').onclick=()=>open();
- $('#cx').onclick=()=>{f.hidden=true;ed=null};
- $('#del').onclick=()=>{if(confirm('Xóa mục này?')){D[V]=D[V].filter(r=>r.id!==ed);save();f.hidden=true;rows_()}};
- f.onsubmit=e=>{e.preventDefault();const o={};m.f.forEach(([k])=>o[k]=f.elements[k].value);
-  if(ed){const i=D[V].findIndex(r=>r.id===ed);D[V][i]={...D[V][i],...o}}else D[V].push({id:uid(),...o});
-  save();f.hidden=true;ed=null;rows_()};
- $('#q').oninput=e=>{q=e.target.value.toLowerCase();rows_()};
- document.querySelectorAll('[data-flt]').forEach(x=>x.onchange=()=>{FL[x.dataset.flt]=x.value;rows_()});
- function rows_(){
-  let r=D[V].filter(x=>(!q||JSON.stringify(x).toLowerCase().includes(q))&&Object.entries(FL).every(([k,v])=>!v||x[k]===v));
-  r=m.sort?r.slice().sort(m.sort):V==='risk'?r.slice().sort((a,b)=>sc(b)-sc(a)):r.slice().reverse();
-  $('#tb').innerHTML=r.length?r.map(x=>`<tr class="r" data-id="${x.id}">${m.c.map(k=>`<td>${cell(k,x)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${m.c.length}" class="empty">Chưa có mục nào. Chọn “Thêm mục” để bắt đầu.</td></tr>`;
-  $('#tb').querySelectorAll('tr.r').forEach(t=>t.onclick=e=>{if(e.target.tagName==='A')return;open(D[V].find(x=>x.id===t.dataset.id))});
- }
- rows_();
-}
-function home(){
- const t=today(),inN=(d,n)=>d&&dd(d)>=0&&dd(d)<=n;
- const hiR=D.risk.filter(r=>r.type==='Rủi ro'&&sc(r)>=15).length;
- const pol=D.policy.filter(p=>['Trình Quốc hội/Chính phủ','Đang thực thi','Vướng mắc'].includes(p.stage)).length;
- const due=D.judg.filter(j=>j.out==='Chưa rõ'&&j.rev&&j.rev<=t);
- const ev=D.events.filter(e=>inN(e.date,14));
- const drafts=D.reports.filter(r=>r.stat!=='Đã gửi');
- const stale=D.contacts.filter(c=>!c.last||dd(c.last)<-90);
- const newsHi=D.news.filter(n=>n.imp==='Cao'&&n.date&&dd(n.date)>=-3).sort((a,b)=>b.date.localeCompare(a.date));
- const K=[['Tin mức Cao (3 ngày)',newsHi.length,'news'],['Rủi ro điểm cao (từ 15)',hiR,'risk',hiR>0],['Chính sách cần theo sát',pol,'policy'],['Nhận định đến hạn xem lại',due.length,'judg',due.length>0],['Sự kiện 14 ngày tới',ev.length,'events'],['Báo cáo chưa gửi',drafts.length,'reports'],['Liên hệ quá 90 ngày',stale.length,'contacts']];
- const todo=[];
- due.forEach(j=>todo.push(`<span class="tag w">Xem lại</span>${esc(j.claim)}`));
- ev.sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>todo.push(`<span class="tag">${fmt(e.date)}</span>${esc(e.title)}`));
- D.policy.filter(p=>inN(p.next,14)).forEach(p=>todo.push(`<span class="tag">${fmt(p.next)}</span>${esc(p.title)}`));
- drafts.filter(r=>inN(r.due,7)).forEach(r=>todo.push(`<span class="tag w">Hạn ${fmt(r.due)}</span>${esc(r.title)}`));
- const items=D.risk.filter(r=>r.type===rt);
- let hm='<div></div>'+[1,2,3,4,5].map(i=>`<div>${i}</div>`).join('');
- for(let im=5;im>=1;im--){hm+=`<div>${im}</div>`;for(let l=1;l<=5;l++){const c=items.filter(r=>+r.lik===l&&+r.imp===im),s=l*im;
-  const col=rt==='Rủi ro'?(s>=15?'#b3402f':s>=8?'#c58a17':'#6f8a80'):(s>=15?'#0e6b5c':s>=8?'#3f8f7f':'#7d9a93');
-  hm+=`<div class="${c.length?'c':''}" style="background:${c.length?col:'var(--acc2)'}" title="${esc(c.map(x=>x.title).join('; '))}">${c.length||''}</div>`}}
- $('#main').innerHTML=`<h1>Vietnam desk</h1><p class="lead">Chính trị, kinh tế, thương mại và đầu tư, ngành trọng điểm. Số liệu lưu trong trình duyệt của bạn; dùng mục Sao lưu để giữ bản dự phòng.</p>
- <div class="kpis">${K.map(([l,n,v,h])=>`<button class="kpi ${h?'hot':''}" data-v="${v}"><b>${n}</b><span>${l}</span></button>`).join('')}</div>
- <h2>Tin đáng chú ý</h2><div class="card">${newsHi.length?`<ul class="todo">${newsHi.slice(0,6).map(n=>`<li><span class="tag">${esc(n.region)}</span>${/^https?:/.test(n.link||'')?`<a href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.title)}</a>`:esc(n.title)} <span class="empty">· ${esc(n.source)} · ${fmt(n.date)}</span></li>`).join('')}</ul>`:'<p class="empty">Chưa có tin mức Cao trong 3 ngày qua. Thêm tin ở mục Tin tức hằng ngày hoặc nhập gộp file tin mới.</p>'}</div>
- <div class="cols"><div><h2>Việc cần xem</h2><div class="card">${todo.length?`<ul class="todo">${todo.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="empty">Chưa có việc đến hạn. Thêm sự kiện, nhận định hoặc mốc chính sách để chúng hiện ở đây.</p>'}</div></div>
- <div><h2>Ma trận ${rt==='Rủi ro'?'rủi ro':'cơ hội'}</h2><div class="seg"><button aria-pressed="${rt==='Rủi ro'}" data-t="Rủi ro">Rủi ro</button><button aria-pressed="${rt==='Cơ hội'}" data-t="Cơ hội">Cơ hội</button></div>
- <div class="hm">${hm}</div><div class="empty" style="margin-top:6px">Hàng: tác động. Cột: xác suất.</div></div></div>
- <h2>Chỉ số vĩ mô</h2><div class="tw"><table><thead><tr><th>Chỉ số</th><th>Giá trị</th><th>Kỳ</th><th>Nguồn</th></tr></thead><tbody>${D.macro.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.val)||'<span class="empty">chưa nhập</span>'}</td><td>${esc(r.per)}</td><td>${esc(r.src)}</td></tr>`).join('')}</tbody></table></div>
- <p><button class="btn g" data-v="macro">Cập nhật chỉ số</button></p>`;
- document.querySelectorAll('[data-v]').forEach(b=>{if(b.closest('#main'))b.onclick=()=>go(b.dataset.v)});
- document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{rt=b.dataset.t;home()});
-}
-function src(){
- $('#main').innerHTML=`<h1>Nguồn tham chiếu</h1><p class="lead">Nguồn chính thức và đa phương để kiểm chứng. Đối chiếu ít nhất hai nguồn độc lập trước khi đưa ra nhận định.</p><ul class="src">${SRC.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join('')}</ul>`;
-}
-function bk(){
- $('#main').innerHTML=`<h1>Sao lưu dữ liệu</h1><p class="lead">Dữ liệu chỉ nằm trong trình duyệt này. Xuất file JSON định kỳ, hoặc nhập lại để chuyển sang máy khác.</p>
- <div class="bar"><button class="btn" id="ex">Xuất JSON</button><label class="btn g" style="flex-direction:row;cursor:pointer">Nhập JSON (thay toàn bộ)<input id="im" type="file" accept="application/json" hidden></label><label class="btn g" style="flex-direction:row;cursor:pointer">Nhập gộp JSON (thêm mới)<input id="im2" type="file" accept="application/json" hidden></label></div><p id="msg" class="empty" role="status"></p>`;
- $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='policylab-'+today()+'.json';a.click()};
- $('#im').onchange=e=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.policy)throw 0;D=o;fix();save();$('#msg').textContent='Đã nhập dữ liệu.'}catch(x){$('#msg').textContent='File không hợp lệ.'}};r.readAsText(e.target.files[0])};
- $('#im2').onchange=e=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);let n=0;Object.keys(M).forEach(k=>{if(!Array.isArray(o[k]))return;const nm=M[k].f.find(f=>f[2]==='text')[0],dk=(k==='events'||k==='news');const sg=x=>String(x[nm]||'').toLowerCase().trim()+(dk?'|'+(x.date||''):'');const have=new Set(D[k].map(sg));o[k].forEach(x=>{if(x&&!have.has(sg(x))){D[k].push({...x,id:uid()});have.add(sg(x));n++}})});save();$('#msg').textContent='Đã gộp '+n+' bản ghi mới, dữ liệu cũ giữ nguyên.'}catch(x){$('#msg').textContent='File không hợp lệ.'}};r.readAsText(e.target.files[0])};
-}
-drawNav();draw();
+const G=[["nang-suat","Năng suất"],["dau-tu","Hiệu quả đầu tư"],["tai-chinh","Tài chính"],["cong-nghiep","Công nghiệp"],["doanh-nghiep","Doanh nghiệp"],["xa-hoi","Xã hội"]];
+const C=[
+["tfp","nang-suat","Đóng góp của TFP vào tăng trưởng GDP","%","Phần tăng trưởng GDP không giải thích được bằng vốn và lao động.","up"],
+["nsld","nang-suat","Năng suất lao động xã hội","triệu đồng/lao động","GDP trên mỗi lao động đang làm việc.","up"],
+["icor","dau-tu","ICOR toàn nền kinh tế","lần","Vốn đầu tư cần để tạo thêm một đơn vị GDP. Càng thấp càng hiệu quả.","down"],
+["icor_pub","dau-tu","Hiệu quả đầu tư công (ICOR khu vực nhà nước)","lần","Chỉ số thay thế cho hiệu quả đầu tư công. Càng thấp càng hiệu quả.","down"],
+["credit_gdp","tai-chinh","Tín dụng/GDP","%","Dư nợ tín dụng của nền kinh tế so với GDP.","none"],
+["ldr","tai-chinh","Tỷ lệ cho vay/huy động (LDR)","%","Dư nợ cho vay trên vốn huy động của hệ thống ngân hàng.","none"],
+["npl","tai-chinh","Nợ xấu","%","Tỷ lệ nợ xấu trên tổng dư nợ.","down"],
+["dva","cong-nghiep","Giá trị gia tăng nội địa","%","Phần giá trị gia tăng trong nước trong tổng giá trị xuất khẩu.","up"],
+["tech","cong-nghiep","Năng lực công nghệ","%","Tỷ trọng hàng công nghệ cao trong xuất khẩu chế biến, chế tạo.","up"],
+["pinv","doanh-nghiep","Đầu tư tư nhân","% GDP","Vốn đầu tư của khu vực tư nhân trong nước so với GDP.","up"],
+["fprod","doanh-nghiep","Năng suất doanh nghiệp nội địa","triệu đồng/lao động","Giá trị gia tăng trên mỗi lao động của doanh nghiệp trong nước.","up"],
+["income","xa-hoi","Thu nhập thực tế","%","Tăng trưởng thu nhập bình quân đã loại trừ lạm phát.","up"],
+["jobs","xa-hoi","Việc làm có năng suất cao","% lao động","Tỷ trọng lao động trong các ngành và khu vực năng suất cao.","up"],
+["gini","xa-hoi","Bất bình đẳng","hệ số Gini","Hệ số Gini về thu nhập hoặc chi tiêu. Càng thấp càng bình đẳng.","down"]];
+const ST={official:"Chính thức",estimate:"Ước tính",proxy:"Chỉ báo thay thế"},KEY="vn_growth_idx_v1";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n.toLocaleString("vi-VN",{maximumFractionDigits:2});
+const $=id=>document.getElementById(id);
+function load(){let seed={updated:"",indicators:{}},st=null;
+try{seed=JSON.parse($("seed").textContent)}catch(e){}
+try{const s=localStorage.getItem(KEY);if(s)st=JSON.parse(s)}catch(e){}
+return st&&(!seed.updated||(st.updated||"")>seed.updated)?st:seed}
+let data=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function series(id){const d=data.indicators&&data.indicators[id];return d&&Array.isArray(d.series)?d.series.filter(p=>p&&typeof p.value==="number"):[]}
+function spark(s){if(s.length<2)return"";const w=240,h=64,p=6,v=s.map(a=>a.value),mn=Math.min(...v),r=(Math.max(...v)-mn)||1;
+const q=s.map((a,i)=>[p+i*(w-2*p)/(s.length-1),h-p-(a.value-mn)/r*(h-2*p)]),e=q[q.length-1];
+return`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Xu hướng từ ${esc(s[0].period)} đến ${esc(s[s.length-1].period)}"><polyline points="${q.map(a=>a.join(",")).join(" ")}"/><circle cx="${e[0]}" cy="${e[1]}" r="3.5"/></svg>`}
+function card(c){const s=series(c[0]),d=(data.indicators||{})[c[0]]||{};
+if(!s.length)return`<article class="card empty"><h3>${c[2]}</h3><p class="def">${c[4]}</p><p class="none">Chưa có dữ liệu</p></article>`;
+const L=s[s.length-1],P=s[s.length-2];let dl="";
+if(P){const x=L.value-P.value,cls=x===0||c[5]==="none"?"flat":((c[5]==="up")===(x>0)?"good":"bad");
+dl=`<span class="delta ${cls}">${x>0?"▲":x<0?"▼":"■"} ${fmt(Math.abs(x))} so với ${esc(P.period)}</span>`}
+const url=/^https?:\/\//.test(d.url||"")?d.url:"",src=esc(d.source||"Chưa ghi nguồn");
+return`<article class="card"><h3>${c[2]}</h3><p class="def">${esc(d.definition||c[4])}</p>
+<div class="val">${fmt(L.value)}<small>${esc(d.unit||c[3])}</small></div>${dl}${spark(s)}
+<div class="ft"><span class="tag">${ST[d.status]||"Chưa phân loại"}</span>Kỳ ${esc(L.period)}. Nguồn: ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${src}</a>`:src}${d.note?`<br>${esc(d.note)}`:""}</div></article>`}
+function render(){let n=0;
+$("nav").innerHTML=G.map(g=>{const k=C.filter(c=>c[1]===g[0]),h=k.filter(c=>series(c[0]).length).length;n+=h;return`<a href="#${g[0]}">${g[1]}<span>${h}/${k.length}</span></a>`}).join("");
+$("main").innerHTML=G.map(g=>`<section id="${g[0]}"><h2>${g[1]}</h2><div class="grid">${C.filter(c=>c[1]===g[0]).map(card).join("")}</div></section>`).join("");
+$("cn").textContent=n+"/"+C.length;$("cu").textContent=data.updated?"chỉ số có dữ liệu. Cập nhật "+data.updated:"chỉ số có dữ liệu. Chưa nạp dữ liệu"}
+$("open").onclick=()=>{$("err").textContent="";$("dlg").showModal()};
+$("cls").onclick=()=>$("dlg").close();
+$("file").onchange=e=>{const f=e.target.files[0];if(f){const r=new FileReader();r.onload=()=>{$("ta").value=r.result};r.readAsText(f)}};
+$("apply").onclick=()=>{try{const o=JSON.parse($("ta").value);if(!o||typeof o.indicators!=="object")throw 0;data=o;save();render();$("dlg").close()}catch(e){$("err").textContent="JSON không hợp lệ. File cần có khóa \"indicators\" (xem file mẫu)."}};
+let armed=false;$("clr").onclick=()=>{if(!armed){armed=true;$("clr").textContent="Bấm lần nữa để xóa";return}armed=false;$("clr").textContent="Xóa dữ liệu đã nạp";try{localStorage.removeItem(KEY)}catch(e){}data={updated:"",indicators:{}};render();$("dlg").close()};
+$("tpl").onclick=()=>{$("ta").value=JSON.stringify({updated:"YYYY-MM-DD",indicators:{tfp:{series:[{period:"2022",value:null},{period:"2023",value:null}],unit:"%",source:"Tên nguồn",url:"https://",status:"official",note:""}}},null,2);$("err").textContent="Đây là cấu trúc mẫu. Thay giá trị null bằng số liệu thật rồi bấm Áp dụng.";$("dlg").showModal()};
+render();
 </script>
 </body>
 </html>
